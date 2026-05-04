@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cotizador de Compras - Comercializadora Tech Products</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='diseño.css') }}" />
+</head>
+<body>
+  <div class="container">
+
+    <div class="header">
+      <h1>Cotizador de Compras</h1>
+      <h2>Comercializadora Tech Products</h2>
+    </div>
+
+    {% with mensajes = get_flashed_messages() %}
+      {% if mensajes %}
+        {% for msg in mensajes %}
+          <p class="flash-msg">⚠ {{ msg }}</p>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <!-- Agregar producto -->
+    <div class="card form-section">
+      <p class="card-title">Agregar producto</p>
+      <form action="/agregar" method="POST">
+        <div class="form-group">
+          <label for="productoSelect">Producto</label>
+          <select id="productoSelect" name="productoSelect">
+            {% for prod in productos %}
+              <option value="{{ prod.id }}">
+                {{ prod.nombre }} — ${{ "%.2f"|format(prod.precio) }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="cantidadInput">Cantidad</label>
+          <input type="number" id="cantidadInput" name="cantidadInput" min="1" value="1" />
+        </div>
+
+        <button type="submit" class="btn-agregar">+ Agregar</button>
+      </form>
+    </div>
+
+    <!-- Tabla del carrito -->
+    <div class="card cart-section">
+      <p class="card-title">Resumen de la cotización</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="text-align:left">Producto</th>
+              <th>Cant.</th>
+              <th>Precio</th>
+              <th>IVA</th>
+              <th>Subtotal</th>
+              <th>Total</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in carrito %}
+            <tr>
+              <td class="nombre">{{ item.nombre }}</td>
+              <td>{{ item.cantidad }}</td>
+              <td class="monto">${{ "%.2f"|format(item.precio) }}</td>
+              <td class="monto">${{ "%.2f"|format(item.iva_monto) }}</td>
+              <td class="monto">${{ "%.2f"|format(item.subtotal) }}</td>
+              <td class="monto total-col">${{ "%.2f"|format(item.total) }}</td>
+              <td>
+                <a href="/eliminar/{{ loop.index0 }}">
+                  <button type="button" class="btn-eliminar">Eliminar</button>
+                </a>
+              </td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="7" class="empty">La cotización está vacía — agrega tu primer producto</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Totales -->
+      <div class="totals">
+        <div class="totals-grid">
+          <div class="totals-row">
+            <span>Subtotal</span>
+            <span>${{ "%.2f"|format(subtotal_general) }}</span>
+          </div>
+          <div class="totals-row">
+            <span>IVA (16%)</span>
+            <span>${{ "%.2f"|format(iva_general) }}</span>
+          </div>
+          <div class="totals-divider"></div>
+          <div class="totals-row totals-total">
+            <span>Total a pagar</span>
+            <span>${{ "%.2f"|format(total_general) }}</span>
+          </div>
+        </div>
+
+        <a href="/vaciar">
+          <button type="button" class="btn-vaciar">Vaciar cotización</button>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

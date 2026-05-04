@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1,
+    "nombre": "Laptop TechBrand X200",
+    "precio": 1200.00,
+    "iva": 0.16
+  },
+  {
+    "id": 2,
+    "nombre": "Laptop Gamer G500",
+    "precio": 1850.00,
+    "iva": 0.16
+  },
+  {
+    "id": 3,
+    "nombre": "Monitor 24 pulgadas",
+    "precio": 250.00,
+    "iva": 0.16
+  },
+  {
+    "id": 4,
+    "nombre": "Teclado mecánico RGB",
+    "precio": 95.00,
+    "iva": 0.16
+  },
+  {
+    "id": 5,
+    "nombre": "Mouse inalámbrico ergonómico",
+    "precio": 45.00,
+    "iva": 0.16
+  },
+  {
+    "id": 6,
+    "nombre": "Audífonos Bluetooth",
+    "precio": 80.00,
+    "iva": 0.16
+  },
+  {
+    "id": 7,
+    "nombre": "Tablet 10 pulgadas",
+    "precio": 320.00,
+    "iva": 0.16
+  },
+  {
+    "id": 8,
+    "nombre": "Smartwatch deportivo",
+    "precio": 150.00,
+    "iva": 0.16
+  },
+  {
+    "id": 9,
+    "nombre": "Disco SSD 1TB",
+    "precio": 110.00,
+    "iva": 0.16
+  },
+  {
+    "id": 10,
+    "nombre": "Router WiFi 6",
+    "precio": 130.00,
+    "iva": 0.16
+  },
+  {
+    "id": 11,
+    "nombre": "Webcam Full HD",
+    "precio": 55.00,
+    "iva": 0.16
+  },
+  {
+    "id": 12,
+    "nombre": "Parlante portátil Bluetooth",
+    "precio": 70.00,
+    "iva": 0.16
+  },
+  {
+    "id": 13,
+    "nombre": "Impresora multifuncional",
+    "precio": 210.00,
+    "iva": 0.16
+  }
+]
